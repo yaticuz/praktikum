@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#EAF3FB">
+<title>Практикум · AI-помощник предпринимателя</title>
+<style>
+  :root{--bg:#F4F7FA;--card:#fff;--ink:#1F2A37;--muted:#6B7684;--line:#E3E8EF;--blue:#3B82C4;--blue-soft:#E6F0FA;--mint:#2FA58C;--mint-soft:#E3F5F0;--amber:#E8A33D;--amber-soft:#FDF3E2;--rose:#D9576B;--rose-soft:#FBE8EB}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.45;padding-bottom:84px}
+  header{background:linear-gradient(135deg,#FFFFFF 0%,#EAF3FB 60%,#E3F5F0 100%);padding:22px 18px 16px;border-bottom:1px solid var(--line)}
+  header .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  header h1{font-size:23px;line-height:1.2;margin:4px 0 6px}
+  header p{color:var(--muted);font-size:14px}
+  main{max-width:640px;margin:0 auto;padding:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+  h2{font-size:19px;margin-bottom:4px}
+  h3{font-size:15px;margin:12px 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:8px 13px;font-size:14px;cursor:pointer;color:var(--ink);font-family:inherit}
+  .chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chip.add{background:var(--blue-soft);border-color:transparent;color:var(--blue)}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px;font-weight:600}
+  input,textarea,select{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}
+  input:focus,textarea:focus{border-color:var(--blue)}
+  textarea{min-height:76px;resize:vertical}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:12px;padding:13px;font:inherit;font-weight:600;cursor:pointer;margin-top:10px;text-decoration:none}
+  .btn-blue{background:var(--blue);color:#fff}.btn-mint{background:var(--mint);color:#fff}
+  .btn-ghost{background:var(--blue-soft);color:var(--blue)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .task{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;background:#FBFCFE}
+  .task .top{display:flex;gap:8px;align-items:center}
+  .task input.name{flex:1}
+  .task input.hrs{width:78px;text-align:center}
+  .task .del{border:none;background:none;font-size:20px;color:var(--muted);padding:0 4px;cursor:pointer}
+  .seg{display:flex;gap:6px;margin-top:8px}
+  .seg button{flex:1;border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 4px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+  .seg button.y.on{background:var(--mint-soft);border-color:var(--mint);color:var(--mint);font-weight:600}
+  .seg button.p.on{background:var(--amber-soft);border-color:var(--amber);color:#B57713;font-weight:600}
+  .seg button.n.on{background:var(--rose-soft);border-color:var(--rose);color:var(--rose);font-weight:600}
+  .sum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .sum div{background:var(--blue-soft);border-radius:12px;padding:10px;text-align:center}
+  .sum b{display:block;font-size:24px;color:var(--blue)}
+  .sum div.m{background:var(--mint-soft)}.sum div.m b{color:var(--mint)}
+  .sum span{font-size:12px;color:var(--muted)}
+  .preview{white-space:pre-wrap;background:#FBFCFE;border:1px dashed var(--blue);border-radius:12px;padding:12px;font-size:14px;margin-top:12px}
+  .tip{background:var(--amber-soft);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:10px}
+  .lib details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+  .lib summary{padding:12px;font-weight:600;font-size:15px;cursor:pointer;list-style:none}
+  .lib summary::-webkit-details-marker{display:none}
+  .lib summary::after{content:"＋";float:right;color:var(--blue)}
+  .lib details[open] summary::after{content:"－"}
+  .lib .body{padding:0 12px 12px}
+  .lib .p{white-space:pre-wrap;font-size:14px;background:#FBFCFE;border-radius:10px;padding:10px;border:1px solid var(--line)}
+  .check label{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);font-weight:400;margin:10px 0}
+  .check input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:var(--mint)}
+  .q{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:6px 0;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+  .q::before{content:"💬 "}
+  nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:10}
+  nav a{flex:1;text-align:center;font-size:11px;color:var(--muted);text-decoration:none;padding:4px 0}
+  nav a span{display:block;font-size:20px}
+  nav a.on{color:var(--blue);font-weight:600}
+  section{display:none}section.on{display:block}
+  #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#1F2A37;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+  #toast.show{opacity:1}
+  .muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <div class="k">Практикум · Школа предпринимательства</div>
+  <h1>AI — помощник предпринимателя</h1>
+  <p>Выберите свой бизнес: задания и примеры подстроятся под него. Ваши ответы сохраняются на этом телефоне.</p>
+  <div class="chips" id="biz" style="margin-top:12px"></div>
+</header>
+
+<main>
+  <!-- 1 -->
+  <section id="s1" class="on">
+    <div class="card">
+      <h2>1. Аудит рутины</h2>
+      <div class="sub">Запишите задачи, которые повторяются каждую неделю, и сколько часов они занимают. Отметьте, подходит ли задача для AI.</div>
+      <div id="tasks"></div>
+      <button class="btn btn-ghost" id="addTask">＋ Добавить задачу</button>
+      <h3>Быстро добавить:</h3>
+      <div class="chips" id="taskIdeas"></div>
+      <div class="sum"><div><b id="totalH">0</b><span>часов рутины в неделю</span></div><div class="m"><b id="saveH">0</b><span>можно сэкономить (оценка)</span></div></div>
+      <div class="tip">💡 Подходит для AI, если задача <b>повторяется</b>, делается <b>по шаблону</b> и результат <b>легко проверить</b>. Оценка экономии условная: «Да» — половина времени, «Частично» — четверть.</div>
+      <button class="btn btn-blue" id="toPrompt">Сделать промпт для самой затратной задачи →</button>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="s2">
+    <div class="card">
+      <h2>2. Конструктор промпта</h2>
+      <div class="sub">Формула: роль + контекст + задача + формат + ограничения. Нажимайте на подсказки или пишите своё.</div>
+      <label>Роль — кем должен быть AI</label>
+      <input id="pRole"><div class="chips" id="roleIdeas" style="margin-top:6px"></div>
+      <label>Контекст — ваш бизнес, клиенты, ситуация</label>
+      <textarea id="pCtx"></textarea>
+      <label>Задача — что сделать</label>
+      <textarea id="pTask"></textarea><div class="chips" id="taskTpl" style="margin-top:6px"></div>
+      <label>Формат ответа</label>
+      <input id="pFmt"><div class="chips" id="fmtIdeas" style="margin-top:6px"></div>
+      <label>Ограничения — тон, язык, чего избегать</label>
+      <input id="pLim"><div class="chips" id="limIdeas" style="margin-top:6px"></div>
+      <div class="preview" id="pOut"></div>
+      <button class="btn btn-blue" data-copy="pOut">📋 Скопировать промпт</button>
+      <div class="row2">
+        <a class="btn btn-mint" data-open="chatgpt" data-src="pOut" target="_blank" rel="noopener">Открыть ChatGPT</a>
+        <a class="btn btn-ghost" data-open="gemini" data-src="pOut" target="_blank" rel="noopener">Открыть Gemini</a>
+      </div>
+      <div class="tip">💡 Не понравился ответ? Не начинайте заново — уточняйте: «короче», «добавь цифры», «сделай для мам, а не для студентов», «дай 3 варианта».</div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section id="s3">
+    <div class="card">
+      <h2>3. Данные → выводы</h2>
+      <div class="sub">Откройте AI-аналитик с демо-данными вашего бизнеса и задайте 3 вопроса: что растёт, что падает, что делать.</div>
+      <a class="btn btn-blue" id="openAnalyst" href="analyst.html" target="_blank">📊 Открыть AI-аналитик</a>      <h3>Вопросы, которые стоит задать:</h3>
+      <div id="dataQs"></div>
+      <h3>Со своими данными в ChatGPT</h3>
+      <div class="sub" style="margin-bottom:6px">Выгрузите продажи в Excel, замените имена и телефоны клиентов на «Клиент 1, 2…», прикрепите файл в ChatGPT и вставьте запрос:</div>
+      <div class="preview" id="dataPrompt"></div>
+      <button class="btn btn-blue" data-copy="dataPrompt">📋 Скопировать запрос</button>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section id="s4">
+    <div class="card">
+      <h2>4. Решение по сценариям</h2>
+      <div class="sub">Выберите решение, которое вы сейчас обдумываете. AI посчитает 3 сценария: пессимистичный, базовый, оптимистичный.</div>
+      <div class="chips" id="decisions"></div>
+      <label>Опишите решение</label>
+      <textarea id="dText"></textarea>
+      <div class="row2">
+        <div><label>Выручка в месяц, сум</label><input id="dRev" inputmode="numeric" placeholder="например 150 000 000"></div>
+        <div><label>Расходы в месяц, сум</label><input id="dCost" inputmode="numeric" placeholder="например 120 000 000"></div>
+      </div>
+      <div class="preview" id="dOut"></div>
+      <button class="btn btn-blue" data-copy="dOut">📋 Скопировать запрос</button>
+      <a class="btn btn-mint" data-open="chatgpt" data-src="dOut" target="_blank" rel="noopener">Открыть ChatGPT</a>
+      <div class="tip">⚠️ Решение принимаете вы. Просите у AI список допущений и проверяйте ключевые цифры.</div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section id="s5">
+    <div class="card lib">
+      <h2>Готовые промпты</h2>
+      <div class="sub">Нажмите, чтобы раскрыть. Замените текст в [скобках] на свой.</div>
+      <div id="lib"></div>
+    </div>
+    <div class="card check">
+      <h2>План на 30 дней</h2>
+      <div class="sub">Отмечайте выполненное — галочки сохранятся.</div>
+      <div id="plan"></div>
+    </div>
+    <div class="card">
+      <h2>🔒 Безопасность</h2>
+      <p style="font-size:14px">Не загружайте в публичные AI-чаты паспортные данные, номера карт, пароли и персональные данные клиентов. Обезличивайте: «Клиент 1», «Товар А». Факты, законы и цифры — проверяйте.</p>
+    </div>
+  </section>
+</main>
+
+<nav id="nav">
+  <a href="#s1" class="on"><span>📝</span>Рутина</a>
+  <a href="#s2"><span>✍️</span>Промпт</a>
+  <a href="#s3"><span>📊</span>Данные</a>
+  <a href="#s4"><span>⚖️</span>Решение</a>
+  <a href="#s5"><span>📚</span>Промпты</a>
+</nav>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY='aiPracticum_v1';
+const S=Object.assign({biz:'restaurant',tasks:[],plan:{},p:{},d:{type:'price'}},JSON.parse(localStorage.getItem(KEY)||'{}'));
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+
+const BIZ={
+  restaurant:{name:'🍽 Ресторан / кафе',hash:'restaurant',ctx:'У меня ресторан в Ташкенте. Гости — семьи и офисные сотрудники, средний чек около 100 тыс. сум. Есть зал и доставка.',
+    tasks:['Ответы на отзывы в картах','Посты в Instagram и Telegram','Закупки и заявки поставщикам','График смен','Ответы гостям о брони и доставке','Описания блюд и меню'],
+    roles:['SMM-специалист ресторана','управляющий рестораном','шеф-технолог'],
+    qs:['Сводка по ресторану','Сравни доставку и зал по месяцам','Когда приходят гости?','Топ-5 блюд','Средний чек по месяцам','Десерты по дням недели']},
+  education:{name:'🎓 Учебный центр',hash:'education',ctx:'У меня учебный центр: английский и IELTS, математика, IT для детей, корейский. Ученики — школьники и студенты, оплата помесячно.',
+    tasks:['Домашние задания и тесты','Ответы родителям в Telegram','Напоминания об оплате','Посты и сторис','Отчёты родителям о прогрессе','Расписание групп'],
+    roles:['методист учебного центра','маркетолог образовательного бизнеса','куратор учеников'],
+    qs:['Сводка по учебному центру','Выручка по курсам','Кто перестал платить?','Новые и повторные ученики','Доля источников','Сравни IELTS и математику по месяцам']},
+  game:{name:'🎮 Гейм-центр',hash:'game',ctx:'У меня гейм-центр: ПК, PS5 и VIP-комната, есть бар. Основные клиенты — школьники и студенты 14–25 лет.',
+    tasks:['Анонсы турниров и посты','Ответы о ценах и свободных местах','Бронирования по телефону','Сменный отчёт','Закупка для бара','Акции для будних дней'],
+    roles:['SMM-специалист игрового клуба','менеджер по продажам гейм-центра','организатор киберспортивных турниров'],
+    qs:['Сводка по гейм-центру','Когда загружен клуб?','Доля бара и игрового времени','Сравни кассу и онлайн-бронь по месяцам','Средний чек по дням недели']},
+  uzum:{name:'🛒 Маркетплейс',hash:'uzum',ctx:'Я продаю товары для дома на маркетплейсе Uzum. Покупатели — в основном женщины 25–45 лет, средний чек около 120 тыс. сум.',
+    tasks:['Карточки товаров и описания','Ответы на вопросы покупателей','Ответы на отзывы','Анализ возвратов','Планирование поставок на склад','Поиск новых товаров'],
+    roles:['эксперт по продажам на маркетплейсах','копирайтер карточек товаров','аналитик ассортимента'],
+    qs:['Сводка по магазину','Топ товаров','Возвраты по товарам','ABC-анализ','Что мы продали за последние 30 дней','Когда покупают?']},
+  other:{name:'💼 Другое',hash:'',ctx:'Мой бизнес: [чем занимаетесь, где, для кого, средний чек].',
+    tasks:['Ответы клиентам','Посты и реклама','Коммерческие предложения','Отчёты и таблицы','Документы и письма','Обучение сотрудников'],
+    roles:['маркетолог малого бизнеса','бизнес-консультант','менеджер по продажам'],
+    qs:['Сводка','Выручка по месяцам','Топ-10 товаров','Когда покупают?']}
+};
+const TASK_TPL=[
+  ['Контент-план','Составь контент-план для Instagram на 4 недели: 3 поста в неделю, для каждого — тема, текст до 400 знаков, идея фото и призыв к действию.'],
+  ['Ответ на отзыв','Напиши ответ на отзыв клиента: [вставьте отзыв]. Признай проблему, предложи решение, без оправданий.'],
+  ['Ответы клиентам','Подготовь короткие ответы на 10 самых частых вопросов клиентов: [список вопросов]. Наши условия: [цены, доставка, оплата].'],
+  ['Акция','Предложи 5 идей акций для слабых дней и часов, с механикой и текстом объявления.'],
+  ['Скрипт продаж','Напиши скрипт для продавца: приветствие, выявление потребности, предложение, ответы на возражения «дорого» и «подумаю».'],
+  ['Вакансия','Напиши текст вакансии и 7 вопросов для собеседования с критериями оценки ответов.']
+];
+const FMT=['таблица','список по пунктам','3 варианта на выбор','до 500 знаков','пошаговый план'];
+const LIM=['дружелюбный тон, без канцелярита','на русском и узбекском','без преувеличений и обещаний','простыми словами','с конкретными цифрами'];
+const DEC={price:['💲 Поднять цены','Я думаю поднять цены на 10%. Опасаюсь, что часть клиентов уйдёт.'],hire:['👤 Нанять сотрудника','Я думаю нанять ещё одного сотрудника с зарплатой [сумма] в месяц, чтобы быстрее обслуживать клиентов.'],
+  point:['🏪 Открыть вторую точку','Я думаю открыть вторую точку: аренда [сумма] в месяц, ремонт и оборудование [сумма].'],loan:['🏦 Взять кредит','Я думаю взять кредит [сумма] на [срок] на развитие. Ставка [процент].'],
+  promo:['🎯 Запустить рекламу','Я думаю потратить [сумма] в месяц на рекламу в Instagram и Telegram.']};
+const LIB=[
+  ['📣 Контент-план на месяц','Ты — SMM-специалист. Мой бизнес: [что, где, для кого]. Составь контент-план для Instagram на 4 недели: 3 поста в неделю, тема, текст до 400 знаков, идея фото, призыв к действию. Тон: дружелюбный.'],
+  ['🏷 Описания товаров / блюд','Напиши описания для позиций из списка ниже: 2–3 предложения, выгоды для покупателя, без преувеличений. На русском и узбекском.\n[список]'],
+  ['⭐ Ответ на негативный отзыв','Ты — владелец [бизнес]. Клиент оставил отзыв: [текст]. Напиши вежливый ответ: признай проблему, предложи решение, без оправданий, до 500 знаков.'],
+  ['💬 Частые вопросы клиентов','Вот вопросы, которые нам задают клиенты: [список]. Подготовь короткие ответы для мессенджера. Наши условия: [цены, доставка, оплата, график].'],
+  ['🤝 Тренировка возражений','Сыграй роль клиента, который говорит «дорого». Я — продавец [товар/услуга]. После 5 реплик оцени мои ответы и подскажи, что улучшить.'],
+  ['📄 Коммерческое предложение','Составь коммерческое предложение для [тип клиента] на [услуга]. Структура: проблема клиента, решение, выгоды в цифрах, цена, следующий шаг. До 1 страницы.'],
+  ['👥 Вакансия и собеседование','Напиши вакансию [должность] для [бизнес, город]. Затем 7 вопросов для собеседования и критерии оценки ответов.'],
+  ['📊 Анализ продаж','Вот выгрузка продаж за [период] (файл прикреплён). Найди: топ-10 позиций по выручке, позиции, которые дают 80% выручки, дни и часы пиков, изменение среднего чека. Покажи таблицы и 3 вывода.'],
+  ['🔍 Анализ отзывов','Вот отзывы клиентов: [вставьте]. Разбей по темам, посчитай долю негативных по каждой теме, приведи 2 цитаты и предложи, что исправить в первую очередь.'],
+  ['⚖️ Сценарии решения','Я думаю [решение]. Мои данные: выручка [сумма], расходы [сумма], маржа [%]. Посчитай 3 сценария: пессимистичный, базовый, оптимистичный. Укажи допущения и риски.']
+];
+const PLAN=['Неделя 1: выбрать один AI-ассистент и пользоваться им 15 минут в день','Неделя 1: отдать AI ответы клиентам или посты','Неделя 2: сохранить 5–10 удачных промптов','Неделя 2: показать промпты команде','Неделя 3: загрузить продажи или отзывы за 3 месяца и найти 3 вывода','Неделя 4: принять одно решение на основе данных','Через месяц: измерить эффект — часы, скорость ответа, выручка'];
+
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600);}
+async function copyText(t){try{await navigator.clipboard.writeText(t);}catch{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();}toast('Скопировано ✓');}
+const OPEN={chatgpt:t=>'https://chatgpt.com/?q='+encodeURIComponent(t),gemini:()=>'https://gemini.google.com/app'};
+
+function renderBiz(){
+  $('biz').innerHTML=Object.entries(BIZ).map(([k,b])=>`<button class="chip ${S.biz===k?'on':''}" data-k="${k}">${b.name}</button>`).join('');
+  $('biz').querySelectorAll('button').forEach(b=>b.onclick=()=>{S.biz=b.dataset.k;if(!S.pTouched){S.p.ctx=BIZ[S.biz].ctx;S.p.role=BIZ[S.biz].roles[0];}save();renderAll();});
+}
+function renderTasks(){
+  const b=BIZ[S.biz];
+  $('tasks').innerHTML=S.tasks.length?S.tasks.map((t,i)=>`<div class="task"><div class="top"><input class="name" data-i="${i}" value="${esc(t.name)}" placeholder="Задача"><input class="hrs" data-i="${i}" type="number" inputmode="decimal" min="0" step="0.5" value="${t.h||''}" placeholder="ч/нед"><button class="del" data-i="${i}">×</button></div>
+    <div class="seg" data-i="${i}"><button class="y ${t.ai==='y'?'on':''}" data-v="y">✅ Да</button><button class="p ${t.ai==='p'?'on':''}" data-v="p">⚠️ Частично</button><button class="n ${t.ai==='n'?'on':''}" data-v="n">❌ Нет</button></div></div>`).join(''):'<p class="muted" style="font-size:14px;margin-bottom:8px">Пока пусто — добавьте задачи кнопками ниже.</p>';
+  $('tasks').querySelectorAll('input.name').forEach(e=>e.oninput=()=>{S.tasks[e.dataset.i].name=e.value;save();});
+  $('tasks').querySelectorAll('input.hrs').forEach(e=>e.oninput=()=>{S.tasks[e.dataset.i].h=parseFloat(e.value.replace(',','.'))||0;save();calc();});
+  $('tasks').querySelectorAll('.del').forEach(e=>e.onclick=()=>{S.tasks.splice(+e.dataset.i,1);save();renderTasks();});
+  $('tasks').querySelectorAll('.seg button').forEach(e=>e.onclick=()=>{const i=+e.parentNode.dataset.i;S.tasks[i].ai=e.dataset.v;save();renderTasks();});
+  $('taskIdeas').innerHTML=b.tasks.map(t=>`<button class="chip add">＋ ${esc(t)}</button>`).join('');
+  $('taskIdeas').querySelectorAll('button').forEach((e,i)=>e.onclick=()=>{S.tasks.push({name:b.tasks[i],h:0,ai:'y'});save();renderTasks();});
+  calc();
+}
+function calc(){
+  const tot=S.tasks.reduce((s,t)=>s+(t.h||0),0),sv=S.tasks.reduce((s,t)=>s+(t.h||0)*(t.ai==='y'?0.5:t.ai==='p'?0.25:0),0);
+  const f=v=>(Math.round(v*10)/10).toString().replace('.',',');
+  $('totalH').textContent=f(tot);$('saveH').textContent=f(sv);
+}
+function renderPrompt(){
+  const b=BIZ[S.biz];
+  if(S.p.role==null)S.p.role=b.roles[0];if(S.p.ctx==null)S.p.ctx=b.ctx;if(S.p.task==null)S.p.task=TASK_TPL[0][1];if(S.p.fmt==null)S.p.fmt=FMT[0];if(S.p.lim==null)S.p.lim=LIM[0];
+  $('pRole').value=S.p.role;$('pCtx').value=S.p.ctx;$('pTask').value=S.p.task;$('pFmt').value=S.p.fmt;$('pLim').value=S.p.lim;
+  const ch=(id,arr,field,append)=>{$(id).innerHTML=arr.map(x=>`<button class="chip">${esc(Array.isArray(x)?x[0]:x)}</button>`).join('');
+    $(id).querySelectorAll('button').forEach((e,i)=>e.onclick=()=>{const v=Array.isArray(arr[i])?arr[i][1]:arr[i];S.p[field]=append&&S.p[field]&&!S.p[field].includes(v)?S.p[field]+', '+v:v;S.pTouched=true;save();renderPrompt();});};
+  ch('roleIdeas',b.roles,'role');ch('taskTpl',TASK_TPL,'task');ch('fmtIdeas',FMT,'fmt',true);ch('limIdeas',LIM,'lim',true);
+  outPrompt();
+}
+function outPrompt(){
+  const p=S.p;
+  $('pOut').textContent=`Ты — ${p.role}.\n${p.ctx}\n\nЗадача: ${p.task}\n\nФормат: ${p.fmt}.\nОграничения: ${p.lim}.`;
+}
+['pRole','pCtx','pTask','pFmt','pLim'].forEach((id,i)=>{$(id).oninput=e=>{S.p[['role','ctx','task','fmt','lim'][i]]=e.target.value;S.pTouched=true;save();outPrompt();};});
+
+function renderData(){
+  const b=BIZ[S.biz];
+  $('openAnalyst').href='analyst.html'+(b.hash?'#'+b.hash:'');
+  $('dataQs').innerHTML=b.qs.map(q=>`<button class="q">${esc(q)}</button>`).join('');
+  $('dataQs').querySelectorAll('.q').forEach(e=>e.onclick=()=>copyText(e.textContent));
+  $('dataPrompt').textContent=`Ты — бизнес-аналитик. Это выгрузка продаж моего бизнеса за последние месяцы. ${b.ctx}\n1. Покажи выручку по месяцам и что изменилось.\n2. Какие позиции и категории растут, а какие падают?\n3. В какие дни и часы пик, а когда провал?\n4. Предложи 3 действия на следующий месяц с оценкой эффекта.\nПокажи расчёты и таблицы.`;
+}
+function renderDecision(){
+  $('decisions').innerHTML=Object.entries(DEC).map(([k,d])=>`<button class="chip ${S.d.type===k?'on':''}" data-k="${k}">${d[0]}</button>`).join('');
+  $('decisions').querySelectorAll('button').forEach(e=>e.onclick=()=>{S.d.type=e.dataset.k;S.d.text=DEC[S.d.type][1];save();renderDecision();});
+  if(S.d.text==null)S.d.text=DEC[S.d.type][1];
+  $('dText').value=S.d.text;$('dRev').value=S.d.rev||'';$('dCost').value=S.d.cost||'';
+  outDecision();
+}
+function outDecision(){
+  const b=BIZ[S.biz];const d=S.d;
+  const nums=[d.rev?`выручка ${d.rev} сум в месяц`:'',d.cost?`расходы ${d.cost} сум в месяц`:''].filter(Boolean).join(', ');
+  $('dOut').textContent=`Ты — финансовый консультант для малого бизнеса.\n${b.ctx}\n${d.text}\n${nums?'Мои данные: '+nums+'.\n':''}\nПосчитай 3 сценария — пессимистичный, базовый, оптимистичный — помесячно на 6 месяцев.\nДля каждого: выручка, расходы, прибыль, точка окупаемости.\nУкажи допущения, главные риски и что нужно проверить, прежде чем принимать решение.\nОтвечай таблицей и коротким выводом.`;
+}
+$('dText').oninput=e=>{S.d.text=e.target.value;save();outDecision();};
+$('dRev').oninput=e=>{S.d.rev=e.target.value;save();outDecision();};
+$('dCost').oninput=e=>{S.d.cost=e.target.value;save();outDecision();};
+
+function renderLib(){
+  $('lib').innerHTML=LIB.map(([t,p],i)=>`<details><summary>${esc(t)}</summary><div class="body"><div class="p" id="lib${i}">${esc(p)}</div><div class="row2"><button class="btn btn-blue" data-copy="lib${i}">📋 Копировать</button><a class="btn btn-mint" data-open="chatgpt" data-src="lib${i}" target="_blank" rel="noopener">ChatGPT</a></div></div></details>`).join('');
+  $('plan').innerHTML=PLAN.map((t,i)=>`<label><input type="checkbox" data-i="${i}" ${S.plan[i]?'checked':''}>${esc(t)}</label>`).join('');
+  $('plan').querySelectorAll('input').forEach(e=>e.onchange=()=>{S.plan[e.dataset.i]=e.checked;save();});
+}
+function wireButtons(){
+  document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyText($(b.dataset.copy).textContent));
+  document.querySelectorAll('[data-open]').forEach(a=>a.onclick=()=>{const t=$(a.dataset.src).textContent;a.href=OPEN[a.dataset.open](t);if(a.dataset.open==='gemini')copyText(t);});
+}
+function renderAll(){renderBiz();renderTasks();renderPrompt();renderData();renderDecision();renderLib();wireButtons();}
+
+$('addTask').onclick=()=>{S.tasks.push({name:'',h:0,ai:'y'});save();renderTasks();const ins=$('tasks').querySelectorAll('input.name');ins[ins.length-1]?.focus();};
+$('toPrompt').onclick=()=>{
+  const t=[...S.tasks].filter(x=>x.ai!=='n').sort((a,b)=>(b.h||0)-(a.h||0))[0];
+  if(t&&t.name){S.p.task=`Помоги с задачей «${t.name}», которая занимает у меня ${t.h||'несколько'} ч в неделю. Подготовь шаблон или черновик, который я смогу использовать каждый раз, и объясни, как ускорить эту работу.`;S.pTouched=true;save();renderPrompt();wireButtons();}
+  go('s2');
+};
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));window.scrollTo(0,0);history.replaceState(null,'','#'+id);}
+document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.getAttribute('href').slice(1));});
+renderAll();
+if(/^#s[1-5]$/.test(location.hash))go(location.hash.slice(1));
+</script>
+</body>
+</html>
